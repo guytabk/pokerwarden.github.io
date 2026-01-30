@@ -7,192 +7,286 @@
     <style>
         body {
             font-family: Times, "Times New Roman", serif;
-            background-color: #f0f0f0;
+            background-color: #c0c0c0;
+            background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAIklEQVQYV2NkYGD4z4AHMDKCI5gYKATDVyHYGQxUM4wgHwBnwQIF/bPLQQAAAABJRU5ErkJggg==");
             margin: 0;
             padding: 20px;
-            line-height: 1.4;
+            line-height: 1.5;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             background-color: white;
-            border: 2px solid #333;
-            padding: 20px;
+            border: 3px ridge #808080;
+            padding: 0;
         }
-        
+
         .header {
             text-align: center;
+            background: linear-gradient(to bottom, #e8e8e8, #ffffff, #e8e8e8);
             border-bottom: 3px double #333;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding: 20px;
         }
-        
+
         .header h1 {
-            color: #0000EE;
+            color: #000080;
             font-size: 28px;
             margin: 0;
-            text-decoration: underline;
+            text-shadow: 2px 2px #c0c0c0;
         }
-        
+
         .subtitle {
             font-style: italic;
             color: #666;
             margin: 5px 0;
         }
-        
+
         .nav {
-            background-color: #ddd;
-            border: 1px solid #999;
-            padding: 10px;
-            margin: 20px 0;
+            background-color: #000080;
+            border-top: 2px solid #c0c0c0;
+            border-bottom: 2px solid #404040;
+            padding: 8px;
             text-align: center;
         }
-        
+
         .nav a {
-            color: #0000EE;
-            text-decoration: underline;
-            margin: 0 15px;
+            color: #000;
+            text-decoration: none;
+            margin: 0 8px;
             font-weight: bold;
+            padding: 3px 8px;
+            border: 1px outset #808080;
+            background-color: #c0c0c0;
         }
-        
-        .nav a:visited {
-            color: #551A8B;
-        }
-        
+
         .nav a:hover {
-            background-color: yellow;
+            background-color: #000080;
+            color: #fff;
+            border: 1px inset #808080;
         }
-        
+
         .nav .current {
             background-color: #ffff99;
-            padding: 2px 5px;
-            border: 1px solid #333;
+            border: 1px inset #808080;
         }
-        
+
         .content {
-            margin: 20px 0;
+            padding: 20px;
             text-align: justify;
         }
-        
-        .content h2 {
-            color: #0000EE;
-            text-decoration: underline;
-            font-size: 20px;
+
+        .section-header {
+            background: linear-gradient(to right, #000080, #0000cc);
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 20px 0 15px 0;
         }
-        
-        .photo-placeholder {
+
+        .section-header:first-of-type {
+            margin-top: 0;
+        }
+
+        .photo-box {
             width: 150px;
-            height: 200px;
-            background-color: #ddd;
-            border: 2px solid #333;
+            height: 180px;
+            background-color: #e0e0e0;
+            border: 3px ridge #808080;
             float: right;
             margin: 0 0 15px 15px;
             text-align: center;
-            padding-top: 85px;
-            font-style: italic;
-            color: #666;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
-        
+
+        .photo-box .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .photo-box .text {
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .info-box {
+            background-color: #f8f8f8;
+            border: 2px groove #808080;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
         .stats-table {
             border-collapse: collapse;
             width: 100%;
-            margin: 20px 0;
+            margin: 15px 0;
+            font-size: 14px;
         }
-        
+
         .stats-table th, .stats-table td {
-            border: 1px solid #333;
-            padding: 8px;
+            border: 2px groove #808080;
+            padding: 8px 12px;
             text-align: left;
         }
-        
+
         .stats-table th {
-            background-color: #ddd;
+            background: linear-gradient(to bottom, #000080, #0000aa);
+            color: #fff;
             font-weight: bold;
+            width: 35%;
         }
-        
+
+        .stats-table td {
+            background-color: #f8f8f8;
+        }
+
+        .stats-table tr:hover td {
+            background-color: #ffffcc;
+        }
+
+        .highlight-box {
+            background-color: #ffffcc;
+            border: 2px groove #cc9900;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
         .footer {
-            border-top: 2px solid #333;
-            padding-top: 15px;
-            margin-top: 30px;
+            background-color: #e0e0e0;
+            border-top: 3px double #333;
+            padding: 15px;
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             color: #666;
         }
-        
+
         .clear {
             clear: both;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #999;
+            border-bottom: 1px solid #fff;
+            margin: 20px 0;
+        }
+
+        .hr-fancy {
+            height: 5px;
+            background: linear-gradient(to right, #fff, #000080, #fff);
+            border: none;
+            margin: 20px 0;
+        }
+
+        a {
+            color: #0000EE;
+        }
+
+        a:visited {
+            color: #551A8B;
+        }
+
+        a:hover {
+            background-color: #ffff00;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>My Personal Web Log</h1>
-            <div class="subtitle">About Me</div>
+            <h1>~* About Me *~</h1>
+            <div class="subtitle">:: My Personal Web Log ::</div>
         </div>
-        
+
         <div class="nav">
-            <a href="index.html">Home</a>
-            <span class="current">About Me</span>
-            <a href="links.html">Cool Links</a>
-            <a href="guestbook.html">Guestbook</a>
-            <a href="contact.html">Contact</a>
+            <a href="index.html">[ Home ]</a>
+            <span class="current">[ About Me ]</span>
+            <a href="links.html">[ Cool Links ]</a>
+            <a href="guestbook.html">[ Guestbook ]</a>
+            <a href="contact.html">[ Contact ]</a>
         </div>
-        
+
         <div class="content">
-            <div class="photo-placeholder">
-                [Your Photo Here]
+            <div class="photo-box">
+                <div class="icon">&#128100;</div>
+                <div class="text">[Photo Coming Soon]</div>
             </div>
-            
-            <h2>ברוכים הבאים לבלוג שלי!</h2>
-            <p>החלטתי לבנות בלוג צורה קלאסית שמזכירה את האינטרנט הישן תאמת סתם כי זה מגניב לדעתי וגם עוזר לשמור את התר הזה ממוקד</p>
-            
-            <h2>My Story</h2>
-            <p>סטודנט בהווה ספורטאי בעבר יזם בעתיד</p>
-            
-            <p>בבלוג הזה אנסה לשתף אתכם בתובנות שלי סתם אירועים ואולי ברעינות חדשים שישנו את העולם</p>
-            
+
+            <div class="section-header">&#127470;&#127473; ברוכים הבאים!</div>
+            <div class="info-box" style="direction: rtl; text-align: right;">
+                <p>החלטתי לבנות בלוג בצורה קלאסית שמזכירה את האינטרנט הישן - סתם כי זה מגניב לדעתי וגם עוזר לשמור את האתר הזה ממוקד.</p>
+                <p><b>סטודנט בהווה, ספורטאי בעבר, יזם בעתיד!</b></p>
+                <p>בבלוג הזה אנסה לשתף אתכם בתובנות שלי, סתם אירועים, ואולי ברעיונות חדשים שישנו את העולם.</p>
+            </div>
+
             <div class="clear"></div>
-            
-            <h2>Quick Stats</h2>
+
+            <div class="section-header">&#128203; Quick Stats</div>
             <table class="stats-table">
                 <tr>
-                    <th>later</th>
-                    <td>later</td>
+                    <th>&#127968; Location</th>
+                    <td>Somewhere on Planet Earth</td>
                 </tr>
                 <tr>
-                    <th>later</th>
-                    <td>later</td>
+                    <th>&#127891; Status</th>
+                    <td>Student (current) / Athlete (past) / Entrepreneur (future)</td>
                 </tr>
                 <tr>
-                    <th>later</th>
-                    <td>later</td>
+                    <th>&#128187; Coding Since</th>
+                    <td>Recently discovered the joy of HTML!</td>
                 </tr>
                 <tr>
-                    <th>later</th>
-                    <td>later</td>
+                    <th>&#127760; Languages</th>
+                    <td>Hebrew, English</td>
                 </tr>
                 <tr>
-                    <th>Hobbies</th>
-                    <td>golf. fishing, hiking, photography </td>
+                    <th>&#9971; Hobbies</th>
+                    <td>Golf, Fishing, Hiking, Photography</td>
                 </tr>
                 <tr>
-                    <th>Current Project</th>
+                    <th>&#128736; Current Project</th>
                     <td>Building this awesome retro blog!</td>
                 </tr>
             </table>
-            
-            <h2>Why Web 1.0?</h2>
-            <p>In an age of social media algorithms and corporate-controlled platforms, there's something refreshing about the old web's philosophy: <b>everyone gets their own space to express themselves however they want</b>.</p>
-            
-            <p>This site loads in milliseconds, works without JavaScript, and will probably still be readable in 2050. That's the kind of digital sustainability I can get behind!</p>
-            
-            <p>If you're interested in the retro web movement, check out my <a href="links.html">Cool Links</a> page for other awesome personal sites and resources.</p>
+
+            <hr class="hr-fancy">
+
+            <div class="section-header">&#129300; Why Web 1.0?</div>
+            <div class="info-box">
+                <p>In an age of social media algorithms and corporate-controlled platforms, there's something refreshing about the old web's philosophy: <b>everyone gets their own space to express themselves however they want</b>.</p>
+
+                <p>This site:</p>
+                <ul>
+                    <li>&#9989; Loads in milliseconds</li>
+                    <li>&#9989; Works without JavaScript (mostly)</li>
+                    <li>&#9989; Has no tracking or analytics</li>
+                    <li>&#9989; Will probably still be readable in 2050</li>
+                    <li>&#9989; Is 100% hand-coded with love</li>
+                </ul>
+
+                <p>That's the kind of digital sustainability I can get behind!</p>
+            </div>
+
+            <div class="highlight-box">
+                <b>&#9733; Fun Fact:</b> This entire website was built using just a text editor and basic HTML/CSS knowledge. No frameworks, no build tools, no npm packages. Just like the good old days!
+            </div>
+
+            <div class="section-header">&#128279; Connect With Me</div>
+            <div class="info-box">
+                <p>If you're interested in the retro web movement, check out my <a href="links.html">Cool Links</a> page for other awesome personal sites and resources.</p>
+
+                <p>Want to say hello? <a href="guestbook.html">Sign my guestbook</a> or <a href="contact.html">send me a message</a>!</p>
+            </div>
         </div>
-        
+
         <div class="footer">
-            <p><a href="index.html">← Back to Home</a></p>
+            <p><a href="index.html">&#171; Back to Home</a></p>
             <p>&copy; 2025 My Personal Web Log. All rights reserved.</p>
         </div>
     </div>

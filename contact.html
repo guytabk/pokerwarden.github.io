@@ -7,182 +7,205 @@
     <style>
         body {
             font-family: Times, "Times New Roman", serif;
-            background-color: #f0f0f0;
+            background-color: #c0c0c0;
+            background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAIklEQVQYV2NkYGD4z4AHMDKCI5gYKATDVyHYGQxUM4wgHwBnwQIF/bPLQQAAAABJRU5ErkJggg==");
             margin: 0;
             padding: 20px;
-            line-height: 1.4;
+            line-height: 1.5;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             background-color: white;
-            border: 2px solid #333;
-            padding: 20px;
+            border: 3px ridge #808080;
+            padding: 0;
         }
-        
+
         .header {
             text-align: center;
+            background: linear-gradient(to bottom, #e8e8e8, #ffffff, #e8e8e8);
             border-bottom: 3px double #333;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding: 20px;
         }
-        
+
         .header h1 {
-            color: #0000EE;
+            color: #000080;
             font-size: 28px;
             margin: 0;
-            text-decoration: underline;
+            text-shadow: 2px 2px #c0c0c0;
         }
-        
+
         .subtitle {
             font-style: italic;
             color: #666;
             margin: 5px 0;
         }
-        
+
         .nav {
-            background-color: #ddd;
-            border: 1px solid #999;
-            padding: 10px;
-            margin: 20px 0;
+            background-color: #000080;
+            border-top: 2px solid #c0c0c0;
+            border-bottom: 2px solid #404040;
+            padding: 8px;
             text-align: center;
         }
-        
+
         .nav a {
-            color: #0000EE;
-            text-decoration: underline;
-            margin: 0 15px;
+            color: #000;
+            text-decoration: none;
+            margin: 0 8px;
             font-weight: bold;
+            padding: 3px 8px;
+            border: 1px outset #808080;
+            background-color: #c0c0c0;
         }
-        
-        .nav a:visited {
-            color: #551A8B;
-        }
-        
+
         .nav a:hover {
-            background-color: yellow;
+            background-color: #000080;
+            color: #fff;
+            border: 1px inset #808080;
         }
-        
+
         .nav .current {
             background-color: #ffff99;
-            padding: 2px 5px;
-            border: 1px solid #333;
+            border: 1px inset #808080;
         }
-        
+
         .content {
-            margin: 20px 0;
+            padding: 20px;
         }
-        
-        .content h2 {
-            color: #0000EE;
-            text-decoration: underline;
-            font-size: 18px;
+
+        .section-header {
+            background: linear-gradient(to right, #000080, #0000cc);
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 20px 0 15px 0;
         }
-        
+
+        .section-header:first-of-type {
+            margin-top: 0;
+        }
+
         .contact-method {
             background-color: #f8f8f8;
-            border: 1px solid #ccc;
+            border: 2px groove #808080;
             padding: 15px;
             margin: 15px 0;
         }
-        
+
         .contact-form {
-            background-color: #e6e6e6;
-            border: 2px solid #333;
+            background-color: #e8e8e8;
+            border: 2px groove #808080;
             padding: 20px;
-            margin: 20px 0;
-        }
-        
-        .form-group {
             margin: 15px 0;
         }
-        
+
+        .form-group {
+            margin: 12px 0;
+        }
+
         .form-group label {
             display: block;
             font-weight: bold;
             margin-bottom: 5px;
+            font-size: 14px;
         }
-        
+
         .form-group input,
         .form-group textarea,
         .form-group select {
             width: 100%;
             padding: 5px;
-            border: 2px inset #ddd;
+            border: 2px inset #c0c0c0;
             font-family: Times, "Times New Roman", serif;
             font-size: 14px;
+            box-sizing: border-box;
         }
-        
+
         .form-group textarea {
             height: 100px;
             resize: vertical;
         }
-        
+
         .submit-btn {
-            background-color: #ddd;
-            border: 2px outset #ddd;
+            background-color: #c0c0c0;
+            border: 2px outset #c0c0c0;
             padding: 8px 16px;
             font-family: Times, "Times New Roman", serif;
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
         }
-        
+
         .submit-btn:hover {
-            background-color: #ccc;
+            background-color: #d0d0d0;
         }
-        
+
         .submit-btn:active {
-            border: 2px inset #ddd;
+            border: 2px inset #c0c0c0;
         }
-        
+
         .warning-box {
             background-color: #ffffcc;
-            border: 2px solid #ff6600;
+            border: 2px groove #cc9900;
             padding: 10px;
             margin: 15px 0;
-            font-style: italic;
+            font-size: 13px;
         }
-        
+
         .footer {
-            border-top: 2px solid #333;
-            padding-top: 15px;
-            margin-top: 30px;
+            background-color: #e0e0e0;
+            border-top: 3px double #333;
+            padding: 15px;
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             color: #666;
         }
-        
+
         .email-art {
             font-family: "Courier New", monospace;
             background-color: #000;
             color: #00ff00;
             padding: 10px;
             margin: 10px 0;
-            font-size: 12px;
+            font-size: 11px;
+            border: 2px inset #333;
+        }
+
+        a {
+            color: #0000EE;
+        }
+
+        a:visited {
+            color: #551A8B;
+        }
+
+        a:hover {
+            background-color: #ffff00;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>My Personal Web Log</h1>
-            <div class="subtitle">Get In Touch</div>
+            <h1>~* Contact Me *~</h1>
+            <div class="subtitle">:: Get In Touch ::</div>
         </div>
-        
+
         <div class="nav">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="links.html">Cool Links</a>
-            <a href="guestbook.html">Guestbook</a>
-            <span class="current">Contact</span>
+            <a href="index.html">[ Home ]</a>
+            <a href="about.html">[ About Me ]</a>
+            <a href="links.html">[ Cool Links ]</a>
+            <a href="guestbook.html">[ Guestbook ]</a>
+            <span class="current">[ Contact ]</span>
         </div>
-        
+
         <div class="content">
             <p>Thanks for wanting to get in touch! I love hearing from fellow web enthusiasts, retro computing fans, and anyone who appreciates the simple beauty of hand-coded HTML.</p>
-            
-            <h2>📧 Email Me</h2>
+
+            <div class="section-header">&#128231; Email Me</div>
             <div class="contact-method">
                 <p><b>Primary Email:</b> webmaster@yourdomain.com</p>
                 <p><b>Response Time:</b> Usually within 24-48 hours</p>
@@ -199,14 +222,14 @@ webmaster@yourdomain.com
                 </div>
             </div>
             
-            <h2>💬 Other Ways to Reach Me</h2>
+            <div class="section-header">&#128172; Other Ways to Reach Me</div>
             <div class="contact-method">
                 <p><b>IRC:</b> You can find me on #retroweb on Libera.Chat</p>
                 <p><b>Mastodon:</b> @yourhandle@mastodon.social (for the decentralized web!)</p>
                 <p><b>Traditional Mail:</b> Available upon request (yes, I still love snail mail!)</p>
             </div>
             
-            <h2>📝 Contact Form</h2>
+            <div class="section-header">&#128221; Contact Form</div>
             <div class="warning-box">
                 <b>Note:</b> This is a static HTML form for demonstration. In a real deployment, you'd need a backend service to handle form submissions (like Netlify Forms, Formspree, or your own server script).
             </div>
@@ -254,7 +277,7 @@ webmaster@yourdomain.com
                 </form>
             </div>
             
-            <h2>🤝 What I'm Looking For</h2>
+            <div class="section-header">&#129309; What I'm Looking For</div>
             <div class="contact-method">
                 <p><b>Link Exchanges:</b> Got a cool personal site? Let's swap links!</p>
                 <p><b>Web Ring Participation:</b> Always interested in joining retro web communities</p>
@@ -262,7 +285,7 @@ webmaster@yourdomain.com
                 <p><b>Just Saying Hi:</b> Fellow fans of the simple web are always welcome!</p>
             </div>
             
-            <h2>⚠️ Please Don't</h2>
+            <div class="section-header">&#9888; Please Don't</div>
             <div class="contact-method">
                 <p>❌ Spam or marketing emails<br>
                 ❌ Requests to "optimize" my site for modern frameworks<br>
@@ -276,7 +299,7 @@ webmaster@yourdomain.com
         </div>
         
         <div class="footer">
-            <p><a href="index.html">← Back to Home</a></p>
+            <p><a href="index.html">&#171; Back to Home</a></p>
             <p>&copy; 2025 My Personal Web Log. All rights reserved.</p>
         </div>
     </div>
