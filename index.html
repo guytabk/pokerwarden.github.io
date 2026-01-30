@@ -4,259 +4,523 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Web Log</title>
+    <title>~* My Personal Web Log *~</title>
     <style>
         body {
             font-family: Times, "Times New Roman", serif;
-            background-color: #f0f0f0;
+            background-color: #c0c0c0;
+            background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAIklEQVQYV2NkYGD4z4AHMDKCI5gYKATDVyHYGQxUM4wgHwBnwQIF/bPLQQAAAABJRU5ErkJggg==");
             margin: 0;
             padding: 20px;
-            line-height: 1.4;
+            line-height: 1.5;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             background-color: white;
-            border: 2px solid #333;
-            padding: 20px;
+            border: 3px ridge #808080;
+            padding: 0;
         }
-        
+
+        .marquee-bar {
+            background: linear-gradient(to right, #000080, #0000aa, #000080);
+            color: #ffff00;
+            padding: 4px 0;
+            font-weight: bold;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
         .header {
             text-align: center;
+            background: linear-gradient(to bottom, #e8e8e8, #ffffff, #e8e8e8);
             border-bottom: 3px double #333;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding: 20px;
         }
-        
+
         .header h1 {
-            color: #0000EE;
-            font-size: 28px;
+            color: #000080;
+            font-size: 32px;
             margin: 0;
-            text-decoration: underline;
+            text-shadow: 2px 2px #c0c0c0;
         }
-        
+
+        .header h1 span {
+            color: #ff0000;
+        }
+
         .subtitle {
             font-style: italic;
             color: #666;
             margin: 5px 0;
         }
-        
+
+        .update-banner {
+            background-color: #ffff99;
+            border: 1px solid #cc9900;
+            padding: 5px 10px;
+            margin: 10px 20px;
+            font-size: 12px;
+        }
+
+        .update-banner .new {
+            background: #ff0000;
+            color: #fff;
+            padding: 1px 4px;
+            font-weight: bold;
+            font-size: 10px;
+            animation: blink 1s infinite;
+        }
+
         .nav {
-            background-color: #ddd;
-            border: 1px solid #999;
-            padding: 10px;
-            margin: 20px 0;
+            background-color: #000080;
+            border-top: 2px solid #c0c0c0;
+            border-bottom: 2px solid #404040;
+            padding: 8px;
+            margin: 0;
             text-align: center;
         }
-        
+
         .nav a {
-            color: #0000EE;
-            text-decoration: underline;
-            margin: 0 15px;
+            color: #ffff00;
+            text-decoration: none;
+            margin: 0 10px;
             font-weight: bold;
+            padding: 3px 8px;
+            border: 1px outset #808080;
+            background-color: #c0c0c0;
+            color: #000;
         }
-        
-        .nav a:visited {
-            color: #551A8B;
-        }
-        
+
         .nav a:hover {
-            background-color: yellow;
+            background-color: #000080;
+            color: #fff;
+            border: 1px inset #808080;
         }
-        
-        .post {
-            border: 1px solid #ccc;
-            margin: 20px 0;
-            padding: 15px;
-            background-color: #fafafa;
+
+        .main-content {
+            padding: 15px 20px;
         }
-        
-        .post-title {
-            color: #0000EE;
-            font-size: 18px;
+
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .main-table td {
+            vertical-align: top;
+            padding: 10px;
+        }
+
+        .posts-column {
+            width: 70%;
+            border-right: 1px solid #ccc;
+        }
+
+        .sidebar-column {
+            width: 30%;
+            background-color: #f0f0f0;
+        }
+
+        .section-header {
+            background: linear-gradient(to right, #000080, #0000cc);
+            color: #fff;
+            padding: 5px 10px;
             font-weight: bold;
-            text-decoration: underline;
-            margin-bottom: 5px;
-        }
-        
-        .post-date {
-            color: #666;
-            font-size: 12px;
-            font-style: italic;
+            font-size: 14px;
             margin-bottom: 10px;
         }
-        
-        .post-content {
-            text-align: justify;
-        }
-        
-        .sidebar {
-            background-color: #e6e6e6;
+
+        .post {
             border: 1px solid #999;
-            padding: 15px;
-            margin: 20px 0;
+            margin: 15px 0;
+            background-color: #fff;
         }
-        
-        .sidebar h3 {
-            color: #0000EE;
+
+        .post-header {
+            background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+            border-bottom: 1px solid #999;
+            padding: 8px 10px;
+        }
+
+        .post-title {
+            color: #000080;
             font-size: 16px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .post-title a {
+            color: #000080;
+            text-decoration: none;
+        }
+
+        .post-title a:hover {
             text-decoration: underline;
-            margin-top: 0;
         }
-        
-        .sidebar ul {
-            list-style-type: square;
-            padding-left: 20px;
+
+        .post-date {
+            color: #666;
+            font-size: 11px;
+            font-style: italic;
         }
-        
-        .sidebar a {
-            color: #0000EE;
-            text-decoration: underline;
+
+        .post-content {
+            padding: 10px;
+            text-align: justify;
+            font-size: 14px;
         }
-        
-        .sidebar a:visited {
-            color: #551A8B;
-        }
-        
-        .footer {
-            border-top: 2px solid #333;
-            padding-top: 15px;
-            margin-top: 30px;
-            text-align: center;
-            font-size: 12px;
+
+        .post-footer {
+            background-color: #f5f5f5;
+            border-top: 1px dotted #ccc;
+            padding: 5px 10px;
+            font-size: 11px;
             color: #666;
         }
-        
+
+        .sidebar-box {
+            background-color: #fff;
+            border: 2px groove #808080;
+            margin: 10px 0;
+            padding: 0;
+        }
+
+        .sidebar-box h3 {
+            background: linear-gradient(to bottom, #000080, #0000aa);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 8px;
+            margin: 0;
+        }
+
+        .sidebar-box-content {
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .sidebar-box ul {
+            list-style-type: square;
+            padding-left: 18px;
+            margin: 5px 0;
+        }
+
+        .sidebar-box li {
+            margin: 4px 0;
+        }
+
+        .sidebar-box a {
+            color: #0000EE;
+            text-decoration: underline;
+            font-size: 12px;
+        }
+
+        .sidebar-box a:visited {
+            color: #551A8B;
+        }
+
+        .sidebar-box a:hover {
+            background-color: #ffff00;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #999;
+            border-bottom: 1px solid #fff;
+            margin: 15px 0;
+        }
+
+        .hr-fancy {
+            height: 5px;
+            background: linear-gradient(to right, #fff, #000080, #fff);
+            border: none;
+            margin: 15px 0;
+        }
+
+        .footer {
+            background-color: #e0e0e0;
+            border-top: 3px double #333;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .footer-badges {
+            margin: 10px 0;
+        }
+
+        .footer-badges img {
+            margin: 3px;
+            border: 1px solid #666;
+        }
+
         .guestbook-link {
-            background-color: #ffff99;
-            border: 2px solid #ff0000;
-            padding: 5px 10px;
+            background-color: #ffff00;
+            border: 2px outset #ffcc00;
+            padding: 8px 15px;
             display: inline-block;
             margin: 10px;
             color: #ff0000;
             text-decoration: none;
             font-weight: bold;
+            font-size: 14px;
+        }
+
+        .guestbook-link:hover {
+            border: 2px inset #ffcc00;
+        }
+
+        .blink {
             animation: blink 1s infinite;
         }
-        
+
         @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0.3; }
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
         }
-        
-        .counter {
+
+        .counter-box {
             background-color: #000;
             color: #00ff00;
             font-family: "Courier New", monospace;
-            padding: 5px;
+            padding: 3px 8px;
             display: inline-block;
-            border: 1px solid #666;
+            border: 2px inset #333;
+            font-size: 14px;
+            letter-spacing: 2px;
         }
-        
+
         .webring {
             text-align: center;
-            margin: 20px 0;
+            margin: 15px 0;
             padding: 10px;
             background-color: #ffffcc;
-            border: 1px dashed #999;
+            border: 2px groove #cc9900;
+        }
+
+        .webring img {
+            vertical-align: middle;
+        }
+
+        .construction {
+            color: #ff6600;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .cool-badge {
+            background: #00aa00;
+            color: #fff;
+            padding: 1px 4px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .hot-badge {
+            background: #ff0000;
+            color: #fff;
+            padding: 1px 4px;
+            font-size: 9px;
+            font-weight: bold;
+            animation: blink 0.8s infinite;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>Welcome to My Personal Web Log</h1>
-            <div class="subtitle">Thoughts, musings, and digital adventures</div>
-            <div class="subtitle">Last updated: <span id="lastUpdate"></span></div>
-        </div>
-        
-        <div class="nav">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="links.html">Cool Links</a>
-            <a href="guestbook.html">Guestbook</a>
-            <a href="contact.html">Contact</a>
+        <!-- Marquee Banner -->
+        <div class="marquee-bar">
+            <span class="marquee-text">&#9733; Welcome to my personal corner of the World Wide Web! &#9733; Check out my latest posts below! &#9733; Don't forget to sign my guestbook! &#9733;</span>
         </div>
 
-        
-        <div class="post" style="direction: rtl; text-align: right;">
-    <div class="post-title" style="text-align: right;">הפוסט הראשון שלי בעברית</div>
-    <div class="post-date" style="text-align: right;">30 ביולי, 2025</div>
-    <div class="post-content" style="text-align: right;">
-        <p style="text-align: right;">ברוכים הבאים לפינה הקטנה שלי ברשת! החלטתי סוף סוף להקים בלוג אישי כדי לחלוק את המחשבות והחוויות שלי. האתר הזה בנוי עם HTML ו-CSS פשוטים, בדיוק כמו בימים הטובים הישנים של האינטרנט.</p>
-        <p style="text-align: right;">אני מתכנן לכתוב על טכנולוגיה, ספרים שאני קורא, וכל מה שעובר לי בראש. תחזרו לבקר בקביעות לעדכונים, או תחתמו בספר האורחים שלי למטה!</p>
-       
-    </div>
-</div>
-       
-        <div class="post">
-            <div class="post-title">Why I Love the Simple Web</div>
-            <div class="post-date">July 30, 2025</div>
-            <div class="post-content">
-                מעניין איך זה עובד מכאן? <p>
-                <p> ניסיון כתיבה בעברית בשביל הכיף אז אפריל מה הולך?
-                <p>Sometimes the old ways are the best ways. This blog is my tribute to that philosophy.</p>
-            </div>
+        <div class="header">
+            <h1>~* <span>My Personal</span> Web Log *~</h1>
+            <div class="subtitle">:: Thoughts, Musings &amp; Digital Adventures ::</div>
+            <div class="subtitle"><i>Hand-coded with love since 2025</i></div>
         </div>
-       
-        <div class="post">
-            <div class="post-title">My First Blog Post</div>
-            <div class="post-date">July 30, 2025</div>
-            <div class="post-content">
-                <p>Welcome to my corner of the World Wide Web! I've finally decided to start my own personal blog to share my thoughts and experiences. This site is built with simple HTML and CSS, just like the good old days of the internet.</p>
-                <p>I plan to write about technology, books I'm reading, and whatever else crosses my mind. Check back regularly for updates, or sign my guestbook below!</p>
-                <p><b>Currently reading:</b> <i>The Cathedral and the Bazaar</i> by Eric S. Raymond</p>
-            </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav">
+            <a href="index.html">[ Home ]</a>
+            <a href="about.html">[ About Me ]</a>
+            <a href="links.html">[ Cool Links ]</a>
+            <a href="guestbook.html">[ Guestbook ]</a>
+            <a href="contact.html">[ Contact ]</a>
         </div>
-        
-        <div class="post">
-            <div class="post-title">Why I Love the Simple Web</div>
-            <div class="post-date">July 4, 1865</div>
-            <div class="post-content">
-                <p>alice in wanderland came out</p>
-            </div>
+
+        <!-- Update Banner -->
+        <div class="update-banner">
+            <span class="new">NEW!</span> Last updated: <span id="lastUpdate"></span> - Added new blog posts!
         </div>
-        
-       <div class="sidebar">
-            <h3>About This Site</h3>
-            <p>This blog is claude 4 sonnet coded in HTML and CSS, 
-            <h3>later</h3>
-            <ul>
-                <li><a href="#">later</a> - later </li>
-                <li><a href="#">later</a> - later </li>
-                <li><a href="#">later</a> - later </li>
-                <li><a href="#">later</a> - later</li>
-            </ul>
-            
-            <h3>About This Site</h3>
-            <p>Site established: July 2025</p>
+
+        <div class="main-content">
+            <table class="main-table">
+                <tr>
+                    <!-- Main Posts Column -->
+                    <td class="posts-column">
+                        <div class="section-header">&#9658; Latest Blog Entries</div>
+
+                        <!-- Hebrew Post -->
+                        <div class="post" style="direction: rtl;">
+                            <div class="post-header" style="text-align: right;">
+                                <div class="post-title" style="text-align: right;">&#127470;&#127473; הפוסט הראשון שלי בעברית</div>
+                                <div class="post-date">30 ביולי, 2025</div>
+                            </div>
+                            <div class="post-content" style="text-align: right;">
+                                <p>ברוכים הבאים לפינה הקטנה שלי ברשת! החלטתי סוף סוף להקים בלוג אישי כדי לחלוק את המחשבות והחוויות שלי. האתר הזה בנוי עם HTML ו-CSS פשוטים, בדיוק כמו בימים הטובים הישנים של האינטרנט.</p>
+                                <p>אני מתכנן לכתוב על טכנולוגיה, ספרים שאני קורא, וכל מה שעובר לי בראש. תחזרו לבקר בקביעות לעדכונים!</p>
+                            </div>
+                            <div class="post-footer" style="text-align: right;">
+                                Posted in: <a href="#">עברית</a>, <a href="#">בלוג</a>
+                            </div>
+                        </div>
+
+                        <!-- Mixed Language Post -->
+                        <div class="post">
+                            <div class="post-header">
+                                <div class="post-title"><a href="#">Testing Bilingual Content</a> <span class="hot-badge">HOT</span></div>
+                                <div class="post-date">July 30, 2025</div>
+                            </div>
+                            <div class="post-content">
+                                <p>Today I'm experimenting with mixing languages on this blog. <span style="direction: rtl; display: inline;">מעניין איך זה עובד מכאן?</span></p>
+                                <p><span style="direction: rtl; display: inline;">ניסיון כתיבה בעברית בשביל הכיף!</span> Sometimes the old ways are the best ways. This blog is my tribute to that philosophy.</p>
+                            </div>
+                            <div class="post-footer">
+                                Posted in: <a href="#">Experiments</a>, <a href="#">Bilingual</a>
+                            </div>
+                        </div>
+
+                        <hr class="hr-fancy">
+
+                        <!-- Welcome Post -->
+                        <div class="post">
+                            <div class="post-header">
+                                <div class="post-title"><a href="#">Welcome to My Corner of the Web!</a></div>
+                                <div class="post-date">July 30, 2025</div>
+                            </div>
+                            <div class="post-content">
+                                <p>Welcome to my corner of the World Wide Web! I've finally decided to start my own personal blog to share my thoughts and experiences. This site is built with simple HTML and CSS, just like the good old days of the internet.</p>
+                                <p>I plan to write about technology, books I'm reading, and whatever else crosses my mind. Check back regularly for updates, or sign my guestbook below!</p>
+                                <p><b>Currently reading:</b> <i>The Cathedral and the Bazaar</i> by Eric S. Raymond</p>
+                            </div>
+                            <div class="post-footer">
+                                Posted in: <a href="#">Welcome</a>, <a href="#">Personal</a> | <a href="#">0 Comments</a>
+                            </div>
+                        </div>
+
+                        <!-- Historical Note Post -->
+                        <div class="post">
+                            <div class="post-header">
+                                <div class="post-title"><a href="#">On This Day in History</a></div>
+                                <div class="post-date">July 4, 1865</div>
+                            </div>
+                            <div class="post-content">
+                                <p><i>"Alice's Adventures in Wonderland"</i> by Lewis Carroll was first published on this day! A reminder that the best stories stand the test of time, just like good old HTML.</p>
+                                <p>"Begin at the beginning," the King said, very gravely, "and go on till you come to the end: then stop."</p>
+                            </div>
+                            <div class="post-footer">
+                                Posted in: <a href="#">History</a>, <a href="#">Literature</a>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin: 20px 0;">
+                            <a href="guestbook.html" class="guestbook-link">&#9997; SIGN MY GUESTBOOK! &#9997;</a>
+                        </div>
+                    </td>
+
+                    <!-- Sidebar Column -->
+                    <td class="sidebar-column">
+                        <div class="sidebar-box">
+                            <h3>&#9733; About This Site</h3>
+                            <div class="sidebar-box-content">
+                                <p>A personal blog celebrating the spirit of Web 1.0. Hand-coded HTML &amp; CSS, no frameworks!</p>
+                                <p><b>Est.</b> July 2025</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-box">
+                            <h3>&#9733; What's New</h3>
+                            <div class="sidebar-box-content">
+                                <ul>
+                                    <li><span class="hot-badge">NEW</span> Hebrew posts!</li>
+                                    <li>Guestbook online</li>
+                                    <li>Links page updated</li>
+                                    <li>Site launched!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-box">
+                            <h3>&#9733; Cool Sites</h3>
+                            <div class="sidebar-box-content">
+                                <ul>
+                                    <li><a href="https://neocities.org">Neocities</a> <span class="cool-badge">COOL</span></li>
+                                    <li><a href="https://wiby.me">Wiby.me</a></li>
+                                    <li><a href="https://archive.org">Internet Archive</a></li>
+                                    <li><a href="links.html">More links...</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-box">
+                            <h3>&#9733; Site Stats</h3>
+                            <div class="sidebar-box-content" style="text-align: center;">
+                                <p>Visitors:</p>
+                                <div class="counter-box">001337</div>
+                                <p style="margin-top: 10px; font-size: 10px;">(not really, but wouldn't that be cool?)</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-box">
+                            <h3>&#9733; Web Ring</h3>
+                            <div class="sidebar-box-content" style="text-align: center;">
+                                <p><b>Retro Web Ring</b></p>
+                                <p>
+                                    <a href="#">&#171; Prev</a> |
+                                    <a href="#">Random</a> |
+                                    <a href="#">Next &#187;</a>
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
         </div>
-        
-        <div class="webring">
-            <p><b>Personal Blog Web Ring</b></p>
-            <a href="#">&lt;&lt; Previous</a> | 
-            <a href="#">Random</a> | 
-            <a href="#">Next &gt;&gt;</a>
-        </div>
-        
-        <div style="text-align: center; margin: 20px 0;">
-            <a href="guestbook.html" class="guestbook-link">SIGN MY GUESTBOOK!</a>
-        </div>
-        
+
+        <hr class="hr-fancy">
+
         <div class="footer">
-            <p>This site is best viewed in 800x600 resolution or higher</p>
+            <div class="footer-badges">
+                <img src="data:image/gif;base64,R0lGODlhFAAUAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAFAAUAAADXgi63P7wyklre2BwUFSz/dVFMCYgxFkxK4mQm1yZz4DcsEyh7hGwEsJPsBAAB8BwJhQAMjMyIUNZHQUFJJEAwCZt7AMFwRdLjAEBNEAaowA0MdAHFOg4TRQBKwYA1LEAACH5BAkKAAAALAAAAAAUABQAAANeCLrc/vDKSWuZbClLEHqQ4QkEqBqKBJGRWBIGqEkFbAQBFkIKRE6AFwCAAhSHRgAIwPdOQECAJ0NAHyFFAsRN5wAEAD4KHgADNFJEAOgJBPIGZONlHYUHgjAGHBBIRkOAACH5BAkKAAAALAAAAAAUABQAAANaCLrc/jDKSatFOOsNVBOqgdgFgRgAGCYBBJqNFpCSJyQ5pxMVFg6BtgAEcJfLBQDA7LjMfCcZvIAZGQADAkHQAAAVoGmQCNJnIMCAEQQAOw==" alt="Made with Notepad" title="Made with Notepad">
+                <span style="display: inline-block; background: #000080; color: #fff; padding: 2px 6px; font-size: 10px; border: 1px outset #808080;">Best viewed 800x600</span>
+                <span style="display: inline-block; background: #cc0000; color: #fff; padding: 2px 6px; font-size: 10px; border: 1px outset #808080;">HTML 4.01</span>
+                <span style="display: inline-block; background: #006600; color: #fff; padding: 2px 6px; font-size: 10px; border: 1px outset #808080;">No JavaScript Required*</span>
+            </div>
+            <p>This page is <b>Bobby Approved</b> and <b>Geocities Compatible</b>!</p>
             <p>&copy; 2025 My Personal Web Log. All rights reserved.</p>
-            <p>
-                <img src="data:image/gif;base64,R0lGODlhFAAUAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAFAAUAAADXgi63P7wyklre2BwUFSz/dVFMCYgxFkxK4mQm1yZz4DcsEyh7hGwEsJPsBAAB8BwJhQAMjMyIUNZHQUFJJEAwCZt7AMFwRdLjAEBNEAaowA0MdAHFOg4TRQBKwYA1LEAACH5BAkKAAAALAAAAAAUABQAAANeCLrc/vDKSWuZbClLEHqQ4QkEqBqKBJGRWBIGqEkFbAQBFkIKRE6AFwCAAhSHRgAIwPdOQECAJ0NAHyFFAsRN5wAEAD4KHgADNFJEAOgJBPIGZONlHYUHgjAGHBBIRkOAACH5BAkKAAAALAAAAAAUABQAAANaCLrc/jDKSatFOOsNVBOqgdgFgRgAGCYBBJqNFpCSJyQ5pxMVFg6BtgAEcJfLBQDA7LjMfCcZvIAZGQADAkHQAAAVoGmQCNJnIMCAEQQAOw==" alt="Made with Notepad" style="border: 1px solid #666;">
-                Made with Notepad
-            </p>
+            <p style="font-size: 10px; color: #999;">*except for the visitor counter and date display :)</p>
         </div>
     </div>
-    
+
     <script>
-        // Simple JavaScript for last updated date
-        document.getElementById('lastUpdate').textContent = new Date().toLocaleDateString();
+        document.getElementById('lastUpdate').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
     </script>
 </body>
 </html>

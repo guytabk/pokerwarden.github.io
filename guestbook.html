@@ -7,107 +7,119 @@
     <style>
         body {
             font-family: Times, "Times New Roman", serif;
-            background-color: #f0f0f0;
+            background-color: #c0c0c0;
+            background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAIklEQVQYV2NkYGD4z4AHMDKCI5gYKATDVyHYGQxUM4wgHwBnwQIF/bPLQQAAAABJRU5ErkJggg==");
             margin: 0;
             padding: 20px;
-            line-height: 1.4;
+            line-height: 1.5;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             background-color: white;
-            border: 2px solid #333;
-            padding: 20px;
+            border: 3px ridge #808080;
+            padding: 0;
         }
-        
+
         .header {
             text-align: center;
+            background: linear-gradient(to bottom, #e8e8e8, #ffffff, #e8e8e8);
             border-bottom: 3px double #333;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding: 20px;
         }
-        
+
         .header h1 {
-            color: #0000EE;
+            color: #000080;
             font-size: 28px;
             margin: 0;
-            text-decoration: underline;
+            text-shadow: 2px 2px #c0c0c0;
         }
-        
+
         .subtitle {
             font-style: italic;
             color: #666;
             margin: 5px 0;
         }
-        
+
         .nav {
-            background-color: #ddd;
-            border: 1px solid #999;
-            padding: 10px;
-            margin: 20px 0;
+            background-color: #000080;
+            border-top: 2px solid #c0c0c0;
+            border-bottom: 2px solid #404040;
+            padding: 8px;
             text-align: center;
         }
-        
+
         .nav a {
-            color: #0000EE;
-            text-decoration: underline;
-            margin: 0 15px;
+            color: #000;
+            text-decoration: none;
+            margin: 0 8px;
             font-weight: bold;
+            padding: 3px 8px;
+            border: 1px outset #808080;
+            background-color: #c0c0c0;
         }
-        
-        .nav a:visited {
-            color: #551A8B;
-        }
-        
+
         .nav a:hover {
-            background-color: yellow;
+            background-color: #000080;
+            color: #fff;
+            border: 1px inset #808080;
         }
-        
+
         .nav .current {
             background-color: #ffff99;
-            padding: 2px 5px;
-            border: 1px solid #333;
+            border: 1px inset #808080;
         }
-        
+
         .content {
-            margin: 20px 0;
-        }
-        
-        .guestbook-form {
-            background-color: #e6e6e6;
-            border: 2px solid #333;
             padding: 20px;
-            margin: 20px 0;
         }
-        
-        .form-group {
+
+        .section-header {
+            background: linear-gradient(to right, #000080, #0000cc);
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 20px 0 15px 0;
+        }
+
+        .guestbook-form {
+            background-color: #e8e8e8;
+            border: 2px groove #808080;
+            padding: 20px;
             margin: 15px 0;
         }
-        
+
+        .form-group {
+            margin: 12px 0;
+        }
+
         .form-group label {
             display: block;
             font-weight: bold;
             margin-bottom: 5px;
+            font-size: 14px;
         }
-        
+
         .form-group input,
         .form-group textarea {
             width: 100%;
             padding: 5px;
-            border: 2px inset #ddd;
+            border: 2px inset #c0c0c0;
             font-family: Times, "Times New Roman", serif;
             font-size: 14px;
+            box-sizing: border-box;
         }
-        
+
         .form-group textarea {
             height: 80px;
             resize: vertical;
         }
-        
+
         .submit-btn {
-            background-color: #ddd;
-            border: 2px outset #ddd;
+            background-color: #c0c0c0;
+            border: 2px outset #c0c0c0;
             padding: 8px 16px;
             font-family: Times, "Times New Roman", serif;
             font-size: 14px;
@@ -115,117 +127,147 @@
             cursor: pointer;
             margin-right: 10px;
         }
-        
+
         .submit-btn:hover {
-            background-color: #ccc;
+            background-color: #d0d0d0;
         }
-        
+
         .submit-btn:active {
-            border: 2px inset #ddd;
+            border: 2px inset #c0c0c0;
         }
-        
+
         .guestbook-entry {
-            background-color: #ffffcc;
-            border: 1px solid #999;
-            padding: 15px;
+            background-color: #ffffee;
+            border: 2px groove #808080;
             margin: 15px 0;
         }
-        
+
         .entry-header {
-            background-color: #cccccc;
-            margin: -15px -15px 10px -15px;
-            padding: 8px 15px;
-            border-bottom: 1px solid #999;
-            font-weight: bold;
+            background: linear-gradient(to bottom, #c0c0c0, #a0a0a0);
+            padding: 8px 12px;
+            border-bottom: 1px solid #808080;
         }
-        
+
         .entry-name {
-            color: #0000EE;
+            color: #000080;
             font-weight: bold;
         }
-        
+
         .entry-date {
-            color: #666;
-            font-size: 12px;
+            color: #333;
+            font-size: 11px;
             float: right;
         }
-        
+
         .entry-website {
-            font-size: 12px;
+            font-size: 11px;
             margin-top: 3px;
+            color: #666;
         }
-        
+
+        .entry-website a {
+            color: #0000EE;
+        }
+
         .entry-message {
-            margin-top: 10px;
+            padding: 12px;
             text-align: justify;
+            font-size: 14px;
         }
-        
+
         .stats-box {
-            background-color: #f0f0f0;
-            border: 1px solid #999;
-            padding: 10px;
-            margin: 20px 0;
+            background: linear-gradient(to bottom, #000080, #0000aa);
+            color: #fff;
+            border: 2px groove #808080;
+            padding: 12px;
+            margin: 15px 0;
             text-align: center;
-            font-weight: bold;
+            font-size: 14px;
         }
-        
+
+        .stats-box span {
+            margin: 0 15px;
+        }
+
         .warning-box {
-            background-color: #ffcccc;
-            border: 2px solid #ff0000;
+            background-color: #ffeeee;
+            border: 2px groove #cc0000;
             padding: 10px;
             margin: 15px 0;
             font-size: 12px;
         }
-        
+
+        .notice-box {
+            background-color: #ffffcc;
+            border: 2px groove #cc9900;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
         .footer {
-            border-top: 2px solid #333;
-            padding-top: 15px;
-            margin-top: 30px;
+            background-color: #e0e0e0;
+            border-top: 3px double #333;
+            padding: 15px;
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             color: #666;
         }
-        
+
         .blink {
             animation: blink 1s infinite;
         }
-        
+
         @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0.3; }
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        a {
+            color: #0000EE;
+        }
+
+        a:visited {
+            color: #551A8B;
+        }
+
+        a:hover {
+            background-color: #ffff00;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>My Personal Web Log</h1>
-            <div class="subtitle">Guestbook - Sign Here!</div>
+            <h1>~* Guestbook *~</h1>
+            <div class="subtitle">:: Sign Here &amp; Leave Your Mark! ::</div>
         </div>
-        
+
         <div class="nav">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="links.html">Cool Links</a>
-            <span class="current">Guestbook</span>
-            <a href="contact.html">Contact</a>
+            <a href="index.html">[ Home ]</a>
+            <a href="about.html">[ About Me ]</a>
+            <a href="links.html">[ Cool Links ]</a>
+            <span class="current">[ Guestbook ]</span>
+            <a href="contact.html">[ Contact ]</a>
         </div>
-        
+
         <div class="content">
             <div class="stats-box">
-                📝 <b>later:</b> 42 &nbsp;&nbsp; 👥 <b>later</b> later &nbsp;&nbsp; 🌟 <b>later</b> later
+                <span>&#128221; <b>Total Entries:</b> 6</span>
+                <span>&#128101; <b>Visitors:</b> 1,337</span>
+                <span>&#127775; <b>Avg. Rating:</b> 5/5</span>
             </div>
-            
+
             <p>Welcome to my guestbook! This is where visitors like you can leave a message, share your thoughts, or just say hello. It's one of the oldest traditions of the personal web, and I'm keeping it alive!</p>
-            
-            <p><span class="blink">✨ <b>NEW!</b></span> Please sign my guestbook and let me know you were here!</p>
-            
+
+            <p class="notice-box"><span class="blink">&#10024;</span> <b>NEW!</b> Please sign my guestbook and let me know you were here! Your message will make my day!</p>
+
             <div class="warning-box">
-                <b>Rules:</b> Be respectful, no spam, no inappropriate content. Messages are moderated. HTML tags are not allowed for security reasons.
+                <b>&#9888; Rules:</b> Be respectful, no spam, no inappropriate content. Messages are moderated. HTML tags are not allowed for security reasons.
             </div>
-            
+
+            <div class="section-header">&#128221; Sign My Guestbook</div>
             <div class="guestbook-form">
-                <h3 style="margin-top: 0; color: #0000EE; text-decoration: underline;">📝 Sign My Guestbook</h3>
                 <form id="guestbookForm">
                     <div class="form-group">
                         <label for="name">Your Name: *</label>
@@ -257,7 +299,7 @@
                 </form>
             </div>
             
-            <h3 style="color: #0000EE; text-decoration: underline;">📖 Recent Entries</h3>
+            <div class="section-header">&#128214; Recent Entries</div>
             
             <div class="guestbook-entry">
                 <div class="entry-header">
@@ -325,15 +367,16 @@
                 </div>
             </div>
             
-            <p style="text-align: center; margin-top: 30px;">
-                <a href="#top">↑ Back to Top ↑</a> | 
-                <a href="index.html">← Return to Homepage</a>
+            <p style="text-align: center; margin-top: 30px; padding: 10px; background: #f0f0f0; border: 1px solid #ccc;">
+                <a href="#top">&#8593; Back to Top &#8593;</a> |
+                <a href="index.html">&#171; Return to Homepage</a>
             </p>
         </div>
-        
+
         <div class="footer">
             <p>&copy; 2025 My Personal Web Log. All rights reserved.</p>
             <p><i>Guestbook powered by authentic HTML forms and genuine human moderation!</i></p>
+            <p style="font-size: 10px;">No bots, no algorithms, just real people leaving real messages.</p>
         </div>
     </div>
     

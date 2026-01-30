@@ -7,309 +7,385 @@
     <style>
         body {
             font-family: Times, "Times New Roman", serif;
-            background-color: #f0f0f0;
+            background-color: #c0c0c0;
+            background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAIklEQVQYV2NkYGD4z4AHMDKCI5gYKATDVyHYGQxUM4wgHwBnwQIF/bPLQQAAAABJRU5ErkJggg==");
             margin: 0;
             padding: 20px;
-            line-height: 1.4;
+            line-height: 1.5;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             background-color: white;
-            border: 2px solid #333;
-            padding: 20px;
+            border: 3px ridge #808080;
+            padding: 0;
         }
-        
+
         .header {
             text-align: center;
+            background: linear-gradient(to bottom, #e8e8e8, #ffffff, #e8e8e8);
             border-bottom: 3px double #333;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding: 20px;
         }
-        
+
         .header h1 {
-            color: #0000EE;
+            color: #000080;
             font-size: 28px;
             margin: 0;
-            text-decoration: underline;
+            text-shadow: 2px 2px #c0c0c0;
         }
-        
+
         .subtitle {
             font-style: italic;
             color: #666;
             margin: 5px 0;
         }
-        
+
         .nav {
-            background-color: #ddd;
-            border: 1px solid #999;
-            padding: 10px;
-            margin: 20px 0;
+            background-color: #000080;
+            border-top: 2px solid #c0c0c0;
+            border-bottom: 2px solid #404040;
+            padding: 8px;
             text-align: center;
         }
-        
+
         .nav a {
-            color: #0000EE;
-            text-decoration: underline;
-            margin: 0 15px;
+            color: #000;
+            text-decoration: none;
+            margin: 0 8px;
             font-weight: bold;
+            padding: 3px 8px;
+            border: 1px outset #808080;
+            background-color: #c0c0c0;
         }
-        
-        .nav a:visited {
-            color: #551A8B;
-        }
-        
+
         .nav a:hover {
-            background-color: yellow;
+            background-color: #000080;
+            color: #fff;
+            border: 1px inset #808080;
         }
-        
+
         .nav .current {
             background-color: #ffff99;
-            padding: 2px 5px;
-            border: 1px solid #333;
+            border: 1px inset #808080;
         }
-        
+
         .content {
-            margin: 20px 0;
+            padding: 20px;
         }
-        
-        .content h2 {
-            color: #0000EE;
-            text-decoration: underline;
-            font-size: 18px;
-            margin-top: 25px;
+
+        .section-header {
+            background: linear-gradient(to right, #000080, #0000cc);
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
         }
-        
+
+        .section-header:first-of-type {
+            margin-top: 0;
+        }
+
         .link-section {
             background-color: #f8f8f8;
-            border: 1px solid #ccc;
+            border: 2px groove #808080;
             padding: 15px;
-            margin: 15px 0;
+            margin: 0 0 20px 0;
         }
-        
+
         .link-item {
-            margin: 10px 0;
-            padding: 5px 0;
+            margin: 8px 0;
+            padding: 8px;
             border-bottom: 1px dotted #ccc;
+            background-color: #fff;
         }
-        
+
         .link-item:last-child {
             border-bottom: none;
         }
-        
+
+        .link-item:hover {
+            background-color: #ffffcc;
+        }
+
         .link-title {
             font-weight: bold;
-            color: #0000EE;
         }
-        
+
+        .link-title a {
+            color: #0000EE;
+            text-decoration: underline;
+        }
+
+        .link-title a:visited {
+            color: #551A8B;
+        }
+
+        .link-title a:hover {
+            background-color: #ffff00;
+        }
+
         .link-description {
             color: #333;
-            font-size: 14px;
+            font-size: 13px;
             margin-top: 3px;
+            padding-left: 15px;
         }
-        
+
         .new-badge {
             background-color: #ff0000;
             color: white;
-            padding: 2px 4px;
-            font-size: 10px;
+            padding: 1px 4px;
+            font-size: 9px;
             font-weight: bold;
             margin-left: 5px;
+            animation: blink 1s infinite;
         }
-        
+
         .cool-badge {
             background-color: #00aa00;
             color: white;
-            padding: 2px 4px;
-            font-size: 10px;
+            padding: 1px 4px;
+            font-size: 9px;
             font-weight: bold;
             margin-left: 5px;
         }
-        
+
+        .hot-badge {
+            background-color: #ff6600;
+            color: white;
+            padding: 1px 4px;
+            font-size: 9px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
         .footer {
-            border-top: 2px solid #333;
-            padding-top: 15px;
-            margin-top: 30px;
+            background-color: #e0e0e0;
+            border-top: 3px double #333;
+            padding: 15px;
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             color: #666;
         }
-        
+
         .update-notice {
             background-color: #ffffcc;
-            border: 1px dashed #999;
+            border: 2px groove #cc9900;
             padding: 10px;
-            margin: 20px 0;
-            font-style: italic;
+            margin: 0 0 20px 0;
+            font-size: 12px;
+        }
+
+        .update-notice b {
+            color: #cc6600;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #999;
+            border-bottom: 1px solid #fff;
+            margin: 15px 0;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>My Personal Web Log</h1>
-            <div class="subtitle">Cool Links & Resources</div>
+            <h1>~* Cool Links &amp; Resources *~</h1>
+            <div class="subtitle">:: My Personal Web Log ::</div>
         </div>
-        
+
         <div class="nav">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <span class="current">Cool Links</span>
-            <a href="guestbook.html">Guestbook</a>
-            <a href="contact.html">Contact</a>
+            <a href="index.html">[ Home ]</a>
+            <a href="about.html">[ About Me ]</a>
+            <span class="current">[ Cool Links ]</span>
+            <a href="guestbook.html">[ Guestbook ]</a>
+            <a href="contact.html">[ Contact ]</a>
         </div>
-        
+
         <div class="content">
             <div class="update-notice">
-                <b>Last Updated:</b> July 30, 2025
+                &#9733; <b>Last Updated:</b> July 30, 2025 - Added new links!
             </div>
-            
-            <p>Welcome to my carefully curated collection of awesome websites! These are sites I visit regularly and think you might enjoy too. Remember to bookmark the good ones!</p>
-            
+
+            <p>Welcome to my carefully curated collection of awesome websites! These are sites I visit regularly and think you might enjoy too. <b>Remember to bookmark the good ones!</b></p>
+
+            <div class="section-header">&#128279; Personal Sites &amp; Blogs</div>
             <div class="link-section">
-                <h2>🔗 Personal Sites & Blogs</h2>
-                
-                <div class=http://thedanplan.com/>
-                    <div class=http://thedanplan.com/>
-                        <a href="#">the dan plan</a>
-                        <span class="http://thedanplan.com/">COOL</span>
-                    </div>
-                    <div class="http://thedanplan.com/">inspiration - a man how wanted to get to the PGA with no golf experience</div>
-                </div>
-                
                 <div class="link-item">
                     <div class="link-title">
-                        <a href="#">Neocities</a>
+                        <a href="http://thedanplan.com/">The Dan Plan</a>
+                        <span class="cool-badge">COOL</span>
+                    </div>
+                    <div class="link-description">&#8594; Inspiration - a man who wanted to get to the PGA with no golf experience</div>
+                </div>
+
+                <div class="link-item">
+                    <div class="link-title">
+                        <a href="https://neocities.org">Neocities</a>
                         <span class="new-badge">NEW</span>
                     </div>
-                    <div class="link-description">The spiritual successor to GeoCities. Browse amazing personal websites!</div>
+                    <div class="link-description">&#8594; The spiritual successor to GeoCities. Browse amazing personal websites!</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">One Terabyte of Kilobyte Age</a></div>
-                    <div class="link-description">Archive of vintage GeoCities websites. Pure nostalgic gold.</div>
+                    <div class="link-title"><a href="https://blog.geocities.institute/">One Terabyte of Kilobyte Age</a></div>
+                    <div class="link-description">&#8594; Archive of vintage GeoCities websites. Pure nostalgic gold.</div>
+                </div>
+
+                <div class="link-item">
+                    <div class="link-title"><a href="https://wiby.me">Wiby.me</a> <span class="hot-badge">HOT</span></div>
+                    <div class="link-description">&#8594; Search engine for the classic web. Find sites like it's 1999!</div>
                 </div>
             </div>
             
+            <div class="section-header">&#128240; News &amp; Tech</div>
             <div class="link-section">
-                <h2>📰 News & Tech</h2>
-                
                 <div class="link-item">
                     <div class="link-title">
-                        <a href="#">Hacker News</a>
+                        <a href="https://news.ycombinator.com">Hacker News</a>
                         <span class="cool-badge">COOL</span>
                     </div>
-                    <div class="link-description">The best tech discussion on the web. Check it daily!</div>
+                    <div class="link-description">&#8594; The best tech discussion on the web. Check it daily!</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Slashdot</a></div>
-                    <div class="link-description">News for nerds, stuff that matters. A classic since 1997!</div>
+                    <div class="link-title"><a href="https://slashdot.org">Slashdot</a></div>
+                    <div class="link-description">&#8594; News for nerds, stuff that matters. A classic since 1997!</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">The Register</a></div>
-                    <div class="link-description">Biting the hand that feeds IT. Great tech journalism with attitude.</div>
+                    <div class="link-title"><a href="https://theregister.com">The Register</a></div>
+                    <div class="link-description">&#8594; Biting the hand that feeds IT. Great tech journalism with attitude.</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Ars Technica</a></div>
-                    <div class="link-description">In-depth technology coverage for the discerning reader.</div>
+                    <div class="link-title"><a href="https://arstechnica.com">Ars Technica</a></div>
+                    <div class="link-description">&#8594; In-depth technology coverage for the discerning reader.</div>
                 </div>
             </div>
-            
+
+            <div class="section-header">&#128421; Retro Computing</div>
             <div class="link-section">
-                <h2>🖥️ Retro Computing</h2>
-                
                 <div class="link-item">
                     <div class="link-title">
-                        <a href="#">Computer History Museum</a>
+                        <a href="https://computerhistory.org">Computer History Museum</a>
                         <span class="new-badge">NEW</span>
                     </div>
-                    <div class="link-description">Amazing virtual exhibits of computing history.</div>
+                    <div class="link-description">&#8594; Amazing virtual exhibits of computing history.</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Vintage Computer Federation</a></div>
-                    <div class="link-description">Preserving computing history, one machine at a time.</div>
+                    <div class="link-title"><a href="https://vcfed.org">Vintage Computer Federation</a></div>
+                    <div class="link-description">&#8594; Preserving computing history, one machine at a time.</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Old-Computers.com</a></div>
-                    <div class="link-description">Museum of old computers with detailed specs and photos.</div>
+                    <div class="link-title"><a href="https://old-computers.com">Old-Computers.com</a></div>
+                    <div class="link-description">&#8594; Museum of old computers with detailed specs and photos.</div>
+                </div>
+
+                <div class="link-item">
+                    <div class="link-title"><a href="https://textfiles.com">TextFiles.com</a> <span class="cool-badge">COOL</span></div>
+                    <div class="link-description">&#8594; Archive of BBS text files from the 80s and 90s. Digital archaeology!</div>
                 </div>
             </div>
-            
+
+            <div class="section-header">&#127912; Web Design &amp; Development</div>
             <div class="link-section">
-                <h2>🎨 Web Design & Development</h2>
-                
                 <div class="link-item">
                     <div class="link-title">
-                        <a href="#">A List Apart</a>
+                        <a href="https://alistapart.com">A List Apart</a>
                         <span class="cool-badge">COOL</span>
                     </div>
-                    <div class="link-description">For people who make websites. Quality articles since 1998.</div>
+                    <div class="link-description">&#8594; For people who make websites. Quality articles since 1998.</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">CSS-Tricks</a></div>
-                    <div class="link-description">Tips, tricks, and techniques on using CSS.</div>
+                    <div class="link-title"><a href="https://css-tricks.com">CSS-Tricks</a></div>
+                    <div class="link-description">&#8594; Tips, tricks, and techniques on using CSS.</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Web Design Museum</a></div>
-                    <div class="link-description">Gallery of web design history from 1991 to 2006.</div>
+                    <div class="link-title"><a href="https://webdesignmuseum.org">Web Design Museum</a> <span class="hot-badge">HOT</span></div>
+                    <div class="link-description">&#8594; Gallery of web design history from 1991 to 2006.</div>
+                </div>
+
+                <div class="link-item">
+                    <div class="link-title"><a href="https://motherfuckingwebsite.com">Motherfucking Website</a></div>
+                    <div class="link-description">&#8594; A manifesto for simple web design. (Language warning!)</div>
                 </div>
             </div>
-            
+
+            <div class="section-header">&#128269; Search &amp; Tools</div>
             <div class="link-section">
-                <h2>🔍 Search & Tools</h2>
-                
                 <div class="link-item">
-                    <div class="link-title"><a href="#">DuckDuckGo</a></div>
-                    <div class="link-description">Search without tracking. Privacy-focused search engine.</div>
+                    <div class="link-title"><a href="https://duckduckgo.com">DuckDuckGo</a></div>
+                    <div class="link-description">&#8594; Search without tracking. Privacy-focused search engine.</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Internet Archive</a></div>
-                    <div class="link-description">Wayback Machine and more. Digital preservation heroes!</div>
+                    <div class="link-title"><a href="https://archive.org">Internet Archive</a> <span class="cool-badge">COOL</span></div>
+                    <div class="link-description">&#8594; Wayback Machine and more. Digital preservation heroes!</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Stack Overflow</a></div>
-                    <div class="link-description">Where developers go to copy code... I mean, learn!</div>
+                    <div class="link-title"><a href="https://stackoverflow.com">Stack Overflow</a></div>
+                    <div class="link-description">&#8594; Where developers go to copy code... I mean, learn!</div>
+                </div>
+
+                <div class="link-item">
+                    <div class="link-title"><a href="https://validator.w3.org">W3C Validator</a></div>
+                    <div class="link-description">&#8594; Check if your HTML is valid. Essential tool!</div>
                 </div>
             </div>
-            
+
+            <div class="section-header">&#127917; Fun &amp; Miscellaneous</div>
             <div class="link-section">
-                <h2>🎭 Fun & Miscellaneous</h2>
-                
                 <div class="link-item">
                     <div class="link-title">
-                        <a href="#">Mental Floss</a>
+                        <a href="https://mentalfloss.com">Mental Floss</a>
                         <span class="cool-badge">COOL</span>
                     </div>
-                    <div class="link-description">Where knowledge junkies get their fix. Fascinating articles!</div>
+                    <div class="link-description">&#8594; Where knowledge junkies get their fix. Fascinating articles!</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">The Useless Web</a></div>
-                    <div class="link-description">Click for a random useless website. Hours of fun!</div>
+                    <div class="link-title"><a href="https://theuselessweb.com">The Useless Web</a></div>
+                    <div class="link-description">&#8594; Click for a random useless website. Hours of fun!</div>
                 </div>
-                
+
                 <div class="link-item">
-                    <div class="link-title"><a href="#">Radio Garden</a></div>
-                    <div class="link-description">Listen to radio stations from around the world.</div>
+                    <div class="link-title"><a href="https://radio.garden">Radio Garden</a> <span class="new-badge">NEW</span></div>
+                    <div class="link-description">&#8594; Listen to radio stations from around the world on a 3D globe.</div>
+                </div>
+
+                <div class="link-item">
+                    <div class="link-title"><a href="https://poolside.fm">Poolside FM</a></div>
+                    <div class="link-description">&#8594; Retro-styled internet radio with summer vibes.</div>
                 </div>
             </div>
-            
-            <p style="margin-top: 30px;"><b>Got a cool site to suggest?</b> Drop me a line through my <a href="contact.html">contact page</a> or sign my <a href="guestbook.html">guestbook</a>!</p>
+
+            <hr>
+
+            <p style="text-align: center; padding: 15px; background: #ffffcc; border: 2px groove #cc9900;">
+                <b>Got a cool site to suggest?</b><br>
+                Drop me a line through my <a href="contact.html">contact page</a> or sign my <a href="guestbook.html">guestbook</a>!
+            </p>
         </div>
-        
+
         <div class="footer">
-            <p><a href="index.html">← Back to Home</a></p>
+            <p><a href="index.html">&#171; Back to Home</a></p>
             <p>&copy; 2025 My Personal Web Log. All rights reserved.</p>
+            <p style="font-size: 10px;">Total Links: 24 | Broken Links: 0 (hopefully!)</p>
         </div>
     </div>
 </body>
