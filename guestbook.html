@@ -252,121 +252,59 @@
         </div>
 
         <div class="content">
-            <div class="stats-box">
-                <span>&#128221; <b>Total Entries:</b> 6</span>
-                <span>&#128101; <b>Visitors:</b> 1,337</span>
-                <span>&#127775; <b>Avg. Rating:</b> 5/5</span>
-            </div>
-
             <p>Welcome to my guestbook! This is where visitors like you can leave a message, share your thoughts, or just say hello. It's one of the oldest traditions of the personal web, and I'm keeping it alive!</p>
 
-            <p class="notice-box"><span class="blink">&#10024;</span> <b>NEW!</b> Please sign my guestbook and let me know you were here! Your message will make my day!</p>
+            <p class="notice-box"><span class="blink">&#10024;</span> <b>NEW!</b> Please sign my guestbook and let me know you were here! Your message will be sent directly to my email!</p>
 
             <div class="warning-box">
-                <b>&#9888; Rules:</b> Be respectful, no spam, no inappropriate content. Messages are moderated. HTML tags are not allowed for security reasons.
+                <b>&#9888; Rules:</b> Be respectful, no spam, no inappropriate content. HTML tags are not allowed for security reasons.
             </div>
 
             <div class="section-header">&#128221; Sign My Guestbook</div>
             <div class="guestbook-form">
-                <form id="guestbookForm">
+                <!-- Using Formspree to send messages to email -->
+                <!-- Replace YOUR_EMAIL@example.com with your actual email -->
+                <form action="https://formspree.io/f/YOUR_EMAIL@example.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Guestbook Entry!">
+                    <input type="hidden" name="_next" value="https://pokerwarden.github.io/guestbook.html?success=true">
+
                     <div class="form-group">
                         <label for="name">Your Name: *</label>
                         <input type="text" id="name" name="name" required maxlength="50">
                     </div>
-                    
+
                     <div class="form-group">
-                        <label for="email">Email (optional, not displayed):</label>
-                        <input type="email" id="email" name="email" maxlength="100">
+                        <label for="email">Your Email (optional):</label>
+                        <input type="email" id="email" name="_replyto" maxlength="100">
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="website">Your Website/Homepage:</label>
                         <input type="url" id="website" name="website" placeholder="https://yoursite.com" maxlength="200">
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="location">Location (City, Country):</label>
                         <input type="text" id="location" name="location" placeholder="New York, USA" maxlength="100">
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="message">Your Message: *</label>
                         <textarea id="message" name="message" placeholder="Say hello, share your thoughts, or tell me about your website!" required maxlength="500"></textarea>
                     </div>
-                    
+
                     <button type="submit" class="submit-btn">Sign Guestbook!</button>
                     <button type="reset" class="submit-btn">Clear Form</button>
                 </form>
             </div>
-            
-            <div class="section-header">&#128214; Recent Entries</div>
-            
-            <div class="guestbook-entry">
-                <div class="entry-header">
-                    <span class="entry-name">RetroWebFan92</span>
-                    <span class="entry-date">July 30, 2025 - 2:15 PM</span>
-                    <div class="entry-website">🌐 Website: <a href="#">http://retrocomputing.neocities.org</a> | 📍 Portland, OR</div>
-                </div>
-                <div class="entry-message">
-                    This site brings back so many memories of the early web! Love the authentic HTML and the attention to detail. Keep up the great work preserving the spirit of Web 1.0! 🎉
-                </div>
+
+            <div class="section-header">&#128214; Messages</div>
+
+            <div class="notice-box" style="text-align: center;">
+                <p><b>Be the first to sign my guestbook!</b></p>
+                <p>Your message will appear here after I receive it.</p>
             </div>
-            
-            <div class="guestbook-entry">
-                <div class="entry-header">
-                    <span class="entry-name">CodeWizard</span>
-                    <span class="entry-date">July 29, 2025 - 8:42 PM</span>
-                    <div class="entry-website">🌐 Website: <a href="#">https://handcodedhtml.com</a> | 📍 Berlin, Germany</div>
-                </div>
-                <div class="entry-message">
-                    Finally! A website that loads in under a second and doesn't require 50MB of JavaScript frameworks. This is how the web should be. Bookmarked! 👨‍💻
-                </div>
-            </div>
-            
-            <div class="guestbook-entry">
-                <div class="entry-header">
-                    <span class="entry-name">Sarah_1995</span>
-                    <span class="entry-date">July 28, 2025 - 11:30 AM</span>
-                    <div class="entry-website">📍 Toronto, Canada</div>
-                </div>
-                <div class="entry-message">
-                    Your blog post about the simple web really resonated with me. I'm inspired to create my own hand-coded site now. Thanks for keeping the old web alive! ✨
-                </div>
-            </div>
-            
-            <div class="guestbook-entry">
-                <div class="entry-header">
-                    <span class="entry-name">PixelMaster</span>
-                    <span class="entry-date">July 27, 2025 - 4:20 PM</span>
-                    <div class="entry-website">🌐 Website: <a href="#">http://pixelart.geocities.ws</a> | 📍 Tokyo, Japan</div>
-                </div>
-                <div class="entry-message">
-                    Excellent work on the retro design! The blinking guestbook button is a perfect touch. Would love to exchange links - I run a pixel art gallery site. 🎨
-                </div>
-            </div>
-            
-            <div class="guestbook-entry">
-                <div class="entry-header">
-                    <span class="entry-name">WebArchaeologist</span>
-                    <span class="entry-date">July 26, 2025 - 9:15 AM</span>
-                    <div class="entry-website">🌐 Website: <a href="#">https://oldweb.archive</a> | 📍 Austin, TX</div>
-                </div>
-                <div class="entry-message">
-                    This site is a beautiful homage to the early days of personal websites. I'm documenting sites like this for digital preservation - would you be interested in being featured in my web archive project?
-                </div>
-            </div>
-            
-            <div class="guestbook-entry">
-                <div class="entry-header">
-                    <span class="entry-name">NewbieCoder</span>
-                    <span class="entry-date">July 25, 2025 - 7:45 PM</span>
-                    <div class="entry-website">📍 Mumbai, India</div>
-                </div>
-                <div class="entry-message">
-                    Just starting to learn HTML and your source code is so clean and educational! Mind if I study it to learn proper web design? This is inspiring! 📚
-                </div>
-            </div>
-            
+
             <p style="text-align: center; margin-top: 30px; padding: 10px; background: #f0f0f0; border: 1px solid #ccc;">
                 <a href="#top">&#8593; Back to Top &#8593;</a> |
                 <a href="index.html">&#171; Return to Homepage</a>
@@ -381,11 +319,12 @@
     </div>
     
     <script>
-        document.getElementById('guestbookForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thanks for signing my guestbook! In a real deployment, this would be processed by a server script. Your message has been received! 📝');
-            this.reset();
-        });
+        // Show success message if redirected back after form submission
+        if (window.location.search.includes('success=true')) {
+            alert('Thanks for signing my guestbook! Your message has been sent to my email!');
+            // Clean URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
     </script>
 </body>
 </html>
