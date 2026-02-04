@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~* Video Terminal - Remotion Script Generator *~</title>
+    <style>
+        body {
+            font-family: Times, "Times New Roman", serif;
+            background-color: #c0c0c0;
+            background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAIklEQVQYV2NkYGD4z4AHMDKCI5gYKATDVyHYGQxUM4wgHwBnwQIF/bPLQQAAAABJRU5ErkJggg==");
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border: 3px ridge #808080;
+            padding: 0;
+        }
+
+        .marquee-bar {
+            background: linear-gradient(to right, #000080, #0000aa, #000080);
+            color: #ffff00;
+            padding: 4px 0;
+            font-weight: bold;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e, #1a1a2e);
+            border-bottom: 3px double #00ff00;
+            padding: 20px;
+        }
+
+        .header h1 {
+            color: #00ff00;
+            font-family: "Courier New", monospace;
+            font-size: 28px;
+            margin: 0;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .header h1 span {
+            color: #ff00ff;
+        }
+
+        .subtitle {
+            font-family: "Courier New", monospace;
+            color: #00cccc;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .nav {
+            background-color: #000080;
+            border-top: 2px solid #c0c0c0;
+            border-bottom: 2px solid #404040;
+            padding: 8px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .nav a {
+            color: #ffff00;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border: 1px outset #808080;
+            background-color: #c0c0c0;
+            color: #000;
+        }
+
+        .nav a:hover {
+            background-color: #000080;
+            color: #fff;
+            border: 1px inset #808080;
+        }
+
+        .main-content {
+            padding: 15px 20px;
+            background-color: #1a1a2e;
+        }
+
+        .terminal-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .terminal-input-section {
+            flex: 1;
+        }
+
+        .terminal-output-section {
+            flex: 1;
+        }
+
+        .section-header {
+            background: linear-gradient(to right, #004400, #006600);
+            color: #00ff00;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-family: "Courier New", monospace;
+            border: 1px solid #00ff00;
+        }
+
+        .terminal {
+            background-color: #0a0a0a;
+            border: 3px inset #333;
+            padding: 10px;
+            min-height: 400px;
+            font-family: "Courier New", monospace;
+            color: #00ff00;
+            font-size: 13px;
+        }
+
+        .terminal-input {
+            width: 100%;
+            height: 380px;
+            background-color: #0a0a0a;
+            border: none;
+            color: #00ff00;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            resize: none;
+            outline: none;
+        }
+
+        .terminal-input::placeholder {
+            color: #006600;
+        }
+
+        .terminal-output {
+            width: 100%;
+            height: 380px;
+            background-color: #0a0a0a;
+            border: none;
+            color: #ffcc00;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            resize: none;
+            outline: none;
+            overflow-y: auto;
+        }
+
+        .button-bar {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .terminal-btn {
+            background: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
+            color: #00ff00;
+            border: 2px outset #666;
+            padding: 10px 25px;
+            font-family: "Courier New", monospace;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .terminal-btn:hover {
+            background: linear-gradient(to bottom, #5a5a5a, #3a3a3a);
+            color: #00ffff;
+        }
+
+        .terminal-btn:active {
+            border: 2px inset #666;
+        }
+
+        .terminal-btn.primary {
+            background: linear-gradient(to bottom, #006600, #004400);
+            color: #00ff00;
+        }
+
+        .terminal-btn.primary:hover {
+            background: linear-gradient(to bottom, #008800, #006600);
+        }
+
+        .help-box {
+            background-color: #0a0a0a;
+            border: 2px groove #00ff00;
+            margin: 15px 0;
+            padding: 15px;
+            color: #00ff00;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+        }
+
+        .help-box h3 {
+            color: #ffcc00;
+            margin: 0 0 10px 0;
+            font-size: 14px;
+        }
+
+        .help-box code {
+            background-color: #1a1a1a;
+            padding: 2px 5px;
+            color: #ff6699;
+        }
+
+        .help-box pre {
+            background-color: #1a1a1a;
+            padding: 10px;
+            overflow-x: auto;
+            border: 1px solid #333;
+            margin: 10px 0;
+        }
+
+        .example-scripts {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .example-btn {
+            background: linear-gradient(to bottom, #333, #222);
+            color: #00cccc;
+            border: 1px solid #00cccc;
+            padding: 5px 10px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .example-btn:hover {
+            background: linear-gradient(to bottom, #444, #333);
+            color: #00ffff;
+        }
+
+        .footer {
+            background-color: #e0e0e0;
+            border-top: 3px double #333;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .footer-badges {
+            margin: 10px 0;
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .status-bar {
+            background: #222;
+            border: 1px inset #444;
+            padding: 5px 10px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            color: #888;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-ready {
+            color: #00ff00;
+        }
+
+        .status-error {
+            color: #ff0000;
+        }
+
+        .preview-box {
+            background-color: #0a0a0a;
+            border: 2px groove #00ff00;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .preview-title {
+            color: #ffcc00;
+            font-family: "Courier New", monospace;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .scene-preview {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .scene-block {
+            background: linear-gradient(to bottom, #1a1a4a, #0a0a2a);
+            border: 1px solid #4444aa;
+            padding: 8px;
+            min-width: 100px;
+            text-align: center;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            color: #aaaaff;
+        }
+
+        .scene-block .scene-name {
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        .scene-block .scene-time {
+            color: #888;
+            font-size: 10px;
+        }
+
+        @media (max-width: 800px) {
+            .terminal-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Marquee Banner -->
+        <div class="marquee-bar">
+            <span class="marquee-text">&#9733; VIDEO TERMINAL v1.0 &#9733; Create Remotion videos with simple scripts! &#9733; Powered by Unsplash API &#9733; Type your script and click GENERATE &#9733;</span>
+        </div>
+
+        <div class="header">
+            <h1>&gt;_ <span>VIDEO</span> TERMINAL _&lt;</h1>
+            <div class="subtitle">:: Remotion Script Generator :: Unsplash Integration ::</div>
+            <div class="subtitle"><span class="blink">_</span> Ready for input...</div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav">
+            <a href="index.html">[ Home ]</a>
+            <a href="about.html">[ About Me ]</a>
+            <a href="links.html">[ Cool Links ]</a>
+            <a href="guestbook.html">[ Guestbook ]</a>
+            <a href="contact.html">[ Contact ]</a>
+        </div>
+
+        <div class="main-content">
+            <!-- Help Section -->
+            <div class="help-box">
+                <h3>&#9658; SCRIPT SYNTAX GUIDE</h3>
+                <p>Write your video script using these commands:</p>
+                <pre>
+# Comment - lines starting with # are ignored
+title: "Your Video Title"
+duration: 30s              # Total video duration
+fps: 30                    # Frames per second (default: 30)
+size: 1920x1080           # Video dimensions (default: 1920x1080)
+
+scene: "scene_name" 0s-5s  # Define a scene with time range
+  text: "Your text here"   # Add text to scene
+  image: unsplash "search query"  # Fetch image from Unsplash
+  background: #000080      # Background color (hex)
+  animation: fade-in       # Animation: fade-in, fade-out, slide-left, slide-right, zoom
+                </pre>
+                <p><b>Example Scripts:</b></p>
+                <div class="example-scripts">
+                    <button class="example-btn" onclick="loadExample('nature')">Nature Slideshow</button>
+                    <button class="example-btn" onclick="loadExample('promo')">Product Promo</button>
+                    <button class="example-btn" onclick="loadExample('intro')">YouTube Intro</button>
+                    <button class="example-btn" onclick="loadExample('poker')">Poker Highlight</button>
+                </div>
+            </div>
+
+            <div class="terminal-container">
+                <!-- Input Terminal -->
+                <div class="terminal-input-section">
+                    <div class="section-header">&#9658; INPUT SCRIPT</div>
+                    <div class="terminal">
+                        <textarea class="terminal-input" id="scriptInput" placeholder="# Enter your video script here...
+# Example:
+title: &quot;My First Video&quot;
+duration: 20s
+fps: 30
+size: 1920x1080
+
+scene: &quot;intro&quot; 0s-5s
+  text: &quot;Welcome!&quot;
+  background: #1a1a2e
+  animation: fade-in
+
+scene: &quot;main&quot; 5s-15s
+  text: &quot;Main Content&quot;
+  image: unsplash &quot;technology abstract&quot;
+  animation: zoom
+
+scene: &quot;outro&quot; 15s-20s
+  text: &quot;Thanks for watching!&quot;
+  background: #000080
+  animation: fade-out"></textarea>
+                    </div>
+                    <div class="status-bar">
+                        <span id="lineCount">Lines: 0</span>
+                        <span id="status" class="status-ready">&#9679; Ready</span>
+                    </div>
+                </div>
+
+                <!-- Output Terminal -->
+                <div class="terminal-output-section">
+                    <div class="section-header">&#9658; GENERATED REMOTION CODE</div>
+                    <div class="terminal">
+                        <textarea class="terminal-output" id="codeOutput" readonly placeholder="// Generated Remotion code will appear here...
+// Click 'GENERATE CODE' to compile your script"></textarea>
+                    </div>
+                    <div class="status-bar">
+                        <span id="outputInfo">Output: 0 bytes</span>
+                        <span id="outputStatus">Waiting...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button Bar -->
+            <div class="button-bar">
+                <button class="terminal-btn primary" onclick="generateCode()">&#9654; GENERATE CODE</button>
+                <button class="terminal-btn" onclick="copyCode()">&#128203; COPY CODE</button>
+                <button class="terminal-btn" onclick="clearAll()">&#128465; CLEAR</button>
+                <button class="terminal-btn" onclick="downloadCode()">&#128190; DOWNLOAD .TSX</button>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-box" id="previewBox" style="display: none;">
+                <div class="preview-title">&#9658; VIDEO TIMELINE PREVIEW</div>
+                <div class="scene-preview" id="scenePreview"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-badges">
+                <span style="display: inline-block; background: #000080; color: #fff; padding: 2px 6px; font-size: 10px; border: 1px outset #808080;">Remotion Compatible</span>
+                <span style="display: inline-block; background: #cc0000; color: #fff; padding: 2px 6px; font-size: 10px; border: 1px outset #808080;">Unsplash API</span>
+                <span style="display: inline-block; background: #006600; color: #fff; padding: 2px 6px; font-size: 10px; border: 1px outset #808080;">TypeScript/React</span>
+            </div>
+            <p>Video Terminal v1.0 - Generate Remotion videos from simple scripts!</p>
+            <p>&copy; 2025 My Personal Web Log. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Example scripts
+        const examples = {
+            nature: `# Nature Slideshow Video
+title: "Beautiful Nature"
+duration: 31s
+fps: 30
+size: 1920x1080
+
+scene: "intro" 0s-4s
+  text: "Nature's Beauty"
+  background: #1a472a
+  animation: fade-in
+
+scene: "mountains" 4s-11s
+  text: "Majestic Mountains"
+  image: unsplash "mountain landscape"
+  animation: zoom
+
+scene: "ocean" 11s-18s
+  text: "Ocean Waves"
+  image: unsplash "ocean waves"
+  animation: slide-left
+
+scene: "forest" 18s-25s
+  text: "Deep Forests"
+  image: unsplash "forest trees"
+  animation: slide-right
+
+scene: "outro" 25s-31s
+  text: "Nature is Beautiful"
+  background: #1a472a
+  animation: fade-out`,
+
+            promo: `# Product Promo Video
+title: "New Product Launch"
+duration: 20s
+fps: 30
+size: 1920x1080
+
+scene: "hook" 0s-3s
+  text: "Introducing..."
+  background: #000000
+  animation: fade-in
+
+scene: "product" 3s-10s
+  text: "The Future of Tech"
+  image: unsplash "modern technology gadget"
+  animation: zoom
+
+scene: "features" 10s-16s
+  text: "Revolutionary Features"
+  background: #1a1a2e
+  animation: slide-left
+
+scene: "cta" 16s-20s
+  text: "Get Yours Today!"
+  background: #cc0000
+  animation: fade-out`,
+
+            intro: `# YouTube Channel Intro
+title: "Channel Intro"
+duration: 10s
+fps: 30
+size: 1920x1080
+
+scene: "logo" 0s-3s
+  text: "MY CHANNEL"
+  background: #ff0000
+  animation: zoom
+
+scene: "tagline" 3s-7s
+  text: "Subscribe for awesome content!"
+  background: #1a1a1a
+  animation: slide-left
+
+scene: "end" 7s-10s
+  text: "Let's Go!"
+  background: #ff0000
+  animation: fade-out`,
+
+            poker: `# Poker Highlight Video
+title: "Epic Poker Hand"
+duration: 25s
+fps: 30
+size: 1920x1080
+
+scene: "intro" 0s-4s
+  text: "POKER NIGHT"
+  background: #0a3d0a
+  animation: fade-in
+
+scene: "table" 4s-10s
+  text: "The Stakes Are High"
+  image: unsplash "poker cards chips"
+  animation: zoom
+
+scene: "tension" 10s-18s
+  text: "All In!"
+  background: #1a0a0a
+  animation: slide-left
+
+scene: "reveal" 18s-25s
+  text: "WINNER!"
+  background: #ffd700
+  animation: zoom`
+        };
+
+        // Load example script
+        function loadExample(name) {
+            document.getElementById('scriptInput').value = examples[name];
+            updateLineCount();
+            setStatus('Example loaded: ' + name, 'ready');
+        }
+
+        // Update line count
+        function updateLineCount() {
+            const lines = document.getElementById('scriptInput').value.split('\n').length;
+            document.getElementById('lineCount').textContent = 'Lines: ' + lines;
+        }
+
+        // Set status message
+        function setStatus(msg, type) {
+            const status = document.getElementById('status');
+            status.textContent = '● ' + msg;
+            status.className = type === 'error' ? 'status-error' : 'status-ready';
+        }
+
+        // Parse the script
+        function parseScript(script) {
+            const lines = script.split('\n');
+            const video = {
+                title: 'MyVideo',
+                duration: 30,
+                fps: 30,
+                width: 1920,
+                height: 1080,
+                scenes: []
+            };
+
+            let currentScene = null;
+
+            for (let line of lines) {
+                line = line.trim();
+
+                // Skip comments and empty lines
+                if (line.startsWith('#') || line === '') continue;
+
+                // Parse title
+                if (line.startsWith('title:')) {
+                    video.title = line.match(/title:\s*"([^"]+)"/)?.[1] || 'MyVideo';
+                }
+
+                // Parse duration
+                if (line.startsWith('duration:')) {
+                    const match = line.match(/duration:\s*(\d+)s/);
+                    if (match) video.duration = parseInt(match[1]);
+                }
+
+                // Parse fps
+                if (line.startsWith('fps:')) {
+                    const match = line.match(/fps:\s*(\d+)/);
+                    if (match) video.fps = parseInt(match[1]);
+                }
+
+                // Parse size
+                if (line.startsWith('size:')) {
+                    const match = line.match(/size:\s*(\d+)x(\d+)/);
+                    if (match) {
+                        video.width = parseInt(match[1]);
+                        video.height = parseInt(match[2]);
+                    }
+                }
+
+                // Parse scene definition
+                if (line.startsWith('scene:')) {
+                    const match = line.match(/scene:\s*"([^"]+)"\s*(\d+)s-(\d+)s/);
+                    if (match) {
+                        if (currentScene) {
+                            video.scenes.push(currentScene);
+                        }
+                        currentScene = {
+                            name: match[1],
+                            startTime: parseInt(match[2]),
+                            endTime: parseInt(match[3]),
+                            text: '',
+                            image: null,
+                            background: '#000000',
+                            animation: 'none'
+                        };
+                    }
+                }
+
+                // Parse scene properties (indented lines)
+                if (currentScene && (line.startsWith('text:') || line.startsWith('  text:'))) {
+                    const match = line.match(/text:\s*"([^"]+)"/);
+                    if (match) currentScene.text = match[1];
+                }
+
+                if (currentScene && (line.startsWith('image:') || line.startsWith('  image:'))) {
+                    const match = line.match(/image:\s*unsplash\s*"([^"]+)"/);
+                    if (match) currentScene.image = { type: 'unsplash', query: match[1] };
+                }
+
+                if (currentScene && (line.startsWith('background:') || line.startsWith('  background:'))) {
+                    const match = line.match(/background:\s*(#[0-9a-fA-F]{6})/);
+                    if (match) currentScene.background = match[1];
+                }
+
+                if (currentScene && (line.startsWith('animation:') || line.startsWith('  animation:'))) {
+                    const match = line.match(/animation:\s*(\S+)/);
+                    if (match) currentScene.animation = match[1];
+                }
+            }
+
+            // Don't forget the last scene
+            if (currentScene) {
+                video.scenes.push(currentScene);
+            }
+
+            return video;
+        }
+
+        // Generate Remotion code
+        function generateCode() {
+            const script = document.getElementById('scriptInput').value;
+
+            if (!script.trim()) {
+                setStatus('Error: No script provided', 'error');
+                return;
+            }
+
+            try {
+                const video = parseScript(script);
+                const code = generateRemotionCode(video);
+
+                document.getElementById('codeOutput').value = code;
+                document.getElementById('outputInfo').textContent = 'Output: ' + code.length + ' bytes';
+                document.getElementById('outputStatus').textContent = 'Generated!';
+                setStatus('Code generated successfully!', 'ready');
+
+                // Show preview
+                showPreview(video);
+
+            } catch (error) {
+                setStatus('Error: ' + error.message, 'error');
+                document.getElementById('outputStatus').textContent = 'Error!';
+            }
+        }
+
+        // Generate Remotion TypeScript/React code
+        function generateRemotionCode(video) {
+            const componentName = video.title.replace(/[^a-zA-Z0-9]/g, '');
+            const totalFrames = video.duration * video.fps;
+
+            let code = `// Generated by Video Terminal v1.0
+// ${new Date().toISOString()}
+// Title: ${video.title}
+// Duration: ${video.duration}s at ${video.fps}fps
+
+import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, Img, Easing } from "remotion";
+${video.scenes.some(s => s.image) ? 'import { useUnsplashSearch } from "./hooks/useUnsplash";' : ''}
+
+`;
+
+            // Generate scene components
+            video.scenes.forEach((scene, index) => {
+                const sceneName = scene.name.replace(/[^a-zA-Z0-9]/g, '');
+                const sceneDuration = (scene.endTime - scene.startTime) * video.fps;
+
+                code += `// Scene: ${scene.name} (${scene.startTime}s - ${scene.endTime}s)
+const Scene${sceneName} = () => {
+  const frame = useCurrentFrame();
+`;
+
+                // Add Unsplash hook if image is needed
+                if (scene.image) {
+                    code += `  const { photos, loading } = useUnsplashSearch("${scene.image.query}", { perPage: 1, orientation: "landscape" });
+`;
+                }
+
+                // Add animations
+                code += generateAnimationCode(scene.animation, sceneDuration);
+
+                code += `
+  return (
+    <AbsoluteFill style={{
+      backgroundColor: "${scene.background}",
+      justifyContent: "center",
+      alignItems: "center",
+    }}>
+`;
+
+                // Add image if present
+                if (scene.image) {
+                    code += `      {!loading && photos[0] && (
+        <Img
+          src={photos[0].urls.regular}
+          style={{
+            position: "absolute",
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            opacity: imageOpacity,
+            transform: \`scale(\${imageScale})\`,
+          }}
+        />
+      )}
+      <div style={{
+        position: "absolute",
+        width: "100%",
+        height: "100%",
+        backgroundColor: "rgba(0,0,0,0.4)",
+      }} />
+`;
+                }
+
+                // Add text
+                if (scene.text) {
+                    code += `      <h1 style={{
+        fontSize: 80,
+        fontWeight: "bold",
+        color: "white",
+        textAlign: "center",
+        textShadow: "4px 4px 8px rgba(0,0,0,0.5)",
+        opacity: textOpacity,
+        transform: \`translateX(\${textSlide}px) scale(\${textScale})\`,
+        zIndex: 10,
+      }}>
+        ${scene.text}
+      </h1>
+`;
+                }
+
+                code += `    </AbsoluteFill>
+  );
+};
+
+`;
+            });
+
+            // Generate main component
+            code += `// Main Video Component
+export const ${componentName} = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+`;
+
+            video.scenes.forEach((scene, index) => {
+                const sceneName = scene.name.replace(/[^a-zA-Z0-9]/g, '');
+                const startFrame = scene.startTime * video.fps;
+                const durationFrames = (scene.endTime - scene.startTime) * video.fps;
+
+                code += `      <Sequence from={${startFrame}} durationInFrames={${durationFrames}}>
+        <Scene${sceneName} />
+      </Sequence>
+`;
+            });
+
+            code += `    </AbsoluteFill>
+  );
+};
+
+// Root.tsx Registration:
+// Add this to your src/Root.tsx file:
+/*
+import { ${componentName} } from "./${componentName}";
+
+// Inside RemotionRoot component, add:
+<Composition
+  id="${componentName}"
+  component={${componentName}}
+  durationInFrames={${totalFrames}}
+  fps={${video.fps}}
+  width={${video.width}}
+  height={${video.height}}
+/>
+*/
+
+// Render command:
+// npx remotion render ${componentName} out/${componentName.toLowerCase()}.mp4
+`;
+
+            return code;
+        }
+
+        // Generate animation interpolation code
+        function generateAnimationCode(animation, duration) {
+            const fadeInFrames = Math.min(30, duration / 3);
+            const fadeOutFrames = Math.min(30, duration / 3);
+
+            let code = '';
+
+            switch (animation) {
+                case 'fade-in':
+                    code = `  const textOpacity = interpolate(frame, [0, ${fadeInFrames}], [0, 1], { extrapolateRight: "clamp" });
+  const textSlide = 0;
+  const textScale = 1;
+  const imageOpacity = interpolate(frame, [0, ${fadeInFrames}], [0, 1], { extrapolateRight: "clamp" });
+  const imageScale = 1;
+`;
+                    break;
+                case 'fade-out':
+                    code = `  const textOpacity = interpolate(frame, [${duration - fadeOutFrames}, ${duration}], [1, 0], { extrapolateLeft: "clamp" });
+  const textSlide = 0;
+  const textScale = 1;
+  const imageOpacity = interpolate(frame, [${duration - fadeOutFrames}, ${duration}], [1, 0], { extrapolateLeft: "clamp" });
+  const imageScale = 1;
+`;
+                    break;
+                case 'slide-left':
+                    code = `  const textOpacity = 1;
+  const textSlide = interpolate(frame, [0, ${fadeInFrames}], [100, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.ease) });
+  const textScale = 1;
+  const imageOpacity = 1;
+  const imageScale = 1;
+`;
+                    break;
+                case 'slide-right':
+                    code = `  const textOpacity = 1;
+  const textSlide = interpolate(frame, [0, ${fadeInFrames}], [-100, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.ease) });
+  const textScale = 1;
+  const imageOpacity = 1;
+  const imageScale = 1;
+`;
+                    break;
+                case 'zoom':
+                    code = `  const textOpacity = interpolate(frame, [0, ${fadeInFrames}], [0, 1], { extrapolateRight: "clamp" });
+  const textSlide = 0;
+  const textScale = interpolate(frame, [0, ${fadeInFrames}], [0.5, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.5)) });
+  const imageOpacity = 1;
+  const imageScale = interpolate(frame, [0, ${duration}], [1, 1.1], { extrapolateRight: "clamp" });
+`;
+                    break;
+                default:
+                    code = `  const textOpacity = 1;
+  const textSlide = 0;
+  const textScale = 1;
+  const imageOpacity = 1;
+  const imageScale = 1;
+`;
+            }
+
+            return code;
+        }
+
+        // Show timeline preview
+        function showPreview(video) {
+            const previewBox = document.getElementById('previewBox');
+            const scenePreview = document.getElementById('scenePreview');
+
+            previewBox.style.display = 'block';
+            scenePreview.innerHTML = '';
+
+            video.scenes.forEach(scene => {
+                const block = document.createElement('div');
+                block.className = 'scene-block';
+                block.innerHTML = `
+                    <div class="scene-name">${scene.name}</div>
+                    <div class="scene-time">${scene.startTime}s - ${scene.endTime}s</div>
+                    <div style="color: #888; font-size: 9px; margin-top: 5px;">
+                        ${scene.image ? '🖼️ ' : ''}${scene.animation !== 'none' ? '✨' : ''}
+                    </div>
+                `;
+                block.style.flexGrow = (scene.endTime - scene.startTime);
+                scenePreview.appendChild(block);
+            });
+        }
+
+        // Copy code to clipboard
+        function copyCode() {
+            const code = document.getElementById('codeOutput').value;
+            if (!code.trim()) {
+                setStatus('Nothing to copy', 'error');
+                return;
+            }
+
+            navigator.clipboard.writeText(code).then(() => {
+                setStatus('Code copied to clipboard!', 'ready');
+            }).catch(() => {
+                // Fallback for older browsers
+                document.getElementById('codeOutput').select();
+                document.execCommand('copy');
+                setStatus('Code copied to clipboard!', 'ready');
+            });
+        }
+
+        // Clear all
+        function clearAll() {
+            document.getElementById('scriptInput').value = '';
+            document.getElementById('codeOutput').value = '';
+            document.getElementById('previewBox').style.display = 'none';
+            document.getElementById('outputInfo').textContent = 'Output: 0 bytes';
+            document.getElementById('outputStatus').textContent = 'Waiting...';
+            updateLineCount();
+            setStatus('Cleared', 'ready');
+        }
+
+        // Download code as .tsx file
+        function downloadCode() {
+            const code = document.getElementById('codeOutput').value;
+            if (!code.trim()) {
+                setStatus('Nothing to download', 'error');
+                return;
+            }
+
+            // Extract component name from code
+            const match = code.match(/export const (\w+)/);
+            const filename = match ? match[1] + '.tsx' : 'GeneratedVideo.tsx';
+
+            const blob = new Blob([code], { type: 'text/typescript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            setStatus('Downloaded: ' + filename, 'ready');
+        }
+
+        // Event listeners
+        document.getElementById('scriptInput').addEventListener('input', updateLineCount);
+
+        // Initialize
+        updateLineCount();
+    </script>
+</body>
+</html>
